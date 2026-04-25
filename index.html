@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LushLife — Future Viridis City</title>
+  <style>
+    :root {
+      --blue: #4fc3f7;
+      --blue-dark: #0288d1;
+      --green: #66bb6a;
+      --green-dark: #2e7d32;
+      --bg: #0a1628;
+      --bg2: #0d2137;
+      --card: #0f2d47;
+      --card2: #112535;
+      --text: #e0f7fa;
+      --muted: #80cbc4;
+      --accent: #a5d6a7;
+      --danger: #ef5350;
+      --border: rgba(79, 195, 247, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10, 22, 40, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--blue);
+    }
+
+    .logo span { color: var(--green); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.8rem;
+    }
+
+    nav ul li a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover { color: var(--blue); }
+
+    .nav-emergency {
+      background: var(--danger);
+      color: #fff !important;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .nav-emergency:hover { background: #c62828 !important; color: #fff !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: radial-gradient(ellipse at 50% 0%, rgba(79,195,247,0.12) 0%, transparent 70%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(102,187,106,0.15);
+      border: 1px solid rgba(102,187,106,0.4);
+      color: var(--green);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 2.4rem;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(79,195,247,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+    }
+
+    /* ─── QR SECTION ─── */
+    .qr-strip {
+      background: var(--card2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .qr-strip p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .qr-box {
+      width: 80px;
+      height: 80px;
+      background: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      color: #333;
+      padding: 4px;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    /* Simulated QR pattern */
+    .qr-inner {
+      width: 68px;
+      height: 68px;
+      background-image:
+        repeating-linear-gradient(0deg, #000 0px 4px, transparent 4px 8px),
+        repeating-linear-gradient(90deg, #000 0px 4px, transparent 4px 8px);
+      opacity: 0.9;
+      border-radius: 2px;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 4rem 2rem; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ─── FEATURE CARDS ─── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── DEMO DASHBOARD ─── */
+    #demo { background: var(--bg2); }
+
+    .role-tabs {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .role-tab {
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .role-tab.active, .role-tab:hover {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      color: #fff;
+    }
+
+    .dashboard {
+      max-width: 900px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    .dashboard.active { display: block; }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .stat-value.green { color: var(--green); }
+    .stat-value.red { color: var(--danger); }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .dash-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) { .dash-row { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .panel h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+      letter-spacing: 0.4px;
+    }
+
+    .food-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.85rem;
+    }
+
+    .food-item:last-child { border-bottom: none; }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .badge-green { background: rgba(102,187,106,0.2); color: var(--green); }
+    .badge-yellow { background: rgba(255,214,0,0.15); color: #ffd600; }
+    .badge-red { background: rgba(239,83,80,0.2); color: var(--danger); }
+
+    .request-btn {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--blue);
+      background: transparent;
+      color: var(--blue);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .request-btn:hover { background: rgba(79,195,247,0.15); }
+
+    /* waste filter */
+    .filter-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn.active {
+      background: var(--green-dark);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.83rem;
+    }
+
+    .bar-label { width: 70px; color: var(--muted); }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--green-dark), var(--green));
+    }
+
+    .bar-val { color: var(--text); width: 40px; text-align: right; }
+
+    /* ─── WEATHER ─── */
+    .weather-card {
+      background: linear-gradient(135deg, #0d2137, #0f3460);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .weather-icon { font-size: 4rem; margin-bottom: 0.5rem; }
+
+    .weather-temp {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .weather-desc { color: var(--muted); margin: 0.3rem 0 1rem; }
+
+    .weather-row {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ─── EMERGENCY ─── */
+    #emergency { background: #0d0a10; }
+
+    .emergency-center {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .sos-button {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #c62828, var(--danger));
+      border: 4px solid rgba(239,83,80,0.4);
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      cursor: pointer;
+      margin: 2rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(239,83,80,0.4);
+      transition: box-shadow 0.2s, transform 0.1s;
+    }
+
+    .sos-button:hover {
+      box-shadow: 0 0 60px rgba(239,83,80,0.7);
+      transform: scale(1.04);
+    }
+
+    .sos-button span { font-size: 0.7rem; font-weight: 400; margin-top: 4px; letter-spacing: 1px; }
+
+    .emergency-number {
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--danger);
+      letter-spacing: 6px;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .emergency-note { color: var(--muted); font-size: 0.88rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--card2);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--blue); }
+
+    /* ─── GLOW DOTS (decoration) ─── */
+    .glow-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ─── CREDITS BAR ─── */
+    .credits-bar-wrap {
+      margin-top: 0.6rem;
+    }
+
+    .credits-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .credits-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+      transition: width 0.5s ease;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero { padding: 4rem 1.2rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav>
+  <div class="logo">
+    <span class="glow-dot"></span>Lush<span>Life</span>
+  </div>
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#demo">Dashboard</a></li>
+    <li><a href="#weather">Weather</a></li>
+    <li><a href="#emergency" class="nav-emergency">🆘 Emergency</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-badge">Future Viridis · LushLife City</div>
+  <h1>Welcome to<br/>LushLife</h1>
+  <p>
+    A smarter, greener city. Track your sustainability, share food, reduce waste,
+    and earn credits for living a cleaner life — all in one place.
+  </p>
+  <div class="hero-buttons">
+    <a href="#demo" class="btn btn-primary">Open Dashboard</a>
+    <a href="#features" class="btn btn-outline">Learn More</a>
+  </div>
+</section>
+
+<!-- ═══ QR STRIP ═══ -->
+<div class="qr-strip">
+  <p>📱 Scan the QR code to access LushLife on your own device:</p>
+  <div class="qr-box">
+    <div class="qr-inner"></div>
+  </div>
+  <p style="font-size:0.8rem; color: #4fc3f7;">Also available on the city Chromebooks &amp; laptops</p>
+</div>
+
+<!-- ═══ FEATURES ═══ -->
+<section id="features">
+  <div class="section-title">
+    <h2>City Features</h2>
+    <p>Everything you need to live sustainably in LushLife</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🌱</div>
+      <h3>Sustainability Credits</h3>
+      <p>Earn credits for eco-friendly choices. Lose them for waste. Your score reflects your impact on LushLife.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗑️</div>
+      <h3>Waste Tracker</h3>
+      <p>Filter your waste data by day, week, month, year, or lifetime. Understand your footprint over time.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🥗</div>
+      <h3>Food Preferences</h3>
+      <p>Log and view your food habits. The city learns your preferences to reduce surplus and improve supply.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧊</div>
+      <h3>Smart Fridge</h3>
+      <p>See expiring food in your fridge and request items from neighbours who no longer need them — zero waste.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <h3>Carbon Footprint</h3>
+      <p>Track your personal carbon footprint with detailed breakdowns. See how you compare to the city average.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌦️</div>
+      <h3>Future Weather</h3>
+      <p>AI-powered weather forecasts tailored to LushLife. Plan your week knowing exactly what's coming.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚁</div>
+      <h3>Drone Deliveries</h3>
+      <p>Delivery workers can monitor drone status in real time, flag issues, and dispatch repairs instantly.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏭</div>
+      <h3>Company Eco Dashboard</h3>
+      <p>Company heads and CEOs access a dedicated view showing all eco metrics relevant to their organisation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DEMO DASHBOARD ═══ -->
+<section id="demo">
+  <div class="section-title">
+    <h2>Live Dashboard</h2>
+    <p>Switch between roles to see each perspective</p>
+  </div>
+
+  <div class="role-tabs">
+    <button class="role-tab active" onclick="switchRole('citizen')">👤 Citizen (Aria Nova)</button>
+    <button class="role-tab" onclick="switchRole('ceo')">🏢 CEO (Marcus Venn)</button>
+    <button class="role-tab" onclick="switchRole('mayor')">🏛️ Mayor (Elara Dusk)</button>
+    <button class="role-tab" onclick="switchRole('drone')">🚁 Drone Tech (Levi Oak)</button>
+  </div>
+
+  <!-- CITIZEN VIEW -->
+  <div id="dash-citizen" class="dashboard active">
+    <div class="dash-grid">
+      <div class="stat-card">
+        <div class="stat-label">Sustainability Credits</div>
+        <div class="stat-value green">847</div>
+        <div class="credits-bar-wrap">
+          <div class="credits-track"><div class="credits-fill" style="width:84%"></div></div>
+        </div>
+        <div class="stat-sub">+23 this week · Top 12% in city</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Carbon Footprint</div>
+        <div class="stat-value">1.2 t</div>
+        <div class="stat-sub">CO₂ this month · -0.3t vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Waste This Week</div>
+        <div class="stat-value red">0.8 kg</div>
+        <div class="stat-sub">City avg: 1.4 kg · You're doing great!</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Fridge Expiring Soon</div>
+        <div class="stat-value" style="color:#ffd600">3</div>
+        <div class="stat-sub">items expire within 2 days</div>
+      </div>
+    </div>
+
+    <div class="dash-row">
+      <!-- Waste filter panel -->
+      <div class="panel">
+        <h4>🗑️ Waste Produced</h4>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="setFilter(this)">Day</button>
+          <button class="filter-btn" onclick="setFilter(this)">Week</button>
+          <button class="filter-btn" onclick="setFilter(this)">Month</button>
+          <button class="filter-btn" onclick="setFilter(this)">Year</button>
+          <button class="filter-btn" onclick="setFilter(this)">Lifetime</button>
+        </div>
+        <div class="bar-row"><div class="bar-label">Food</div><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><div class="bar-val">0.4 kg</div></div>
+        <div class="bar-row"><div class="bar-label">Plastic</div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><div class="bar-val">0.2 kg</div></div>
+        <div class="bar-row"><div class="bar-label">Paper</div><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><div class="bar-val">0.1 kg</div></div>
+        <div class="bar-row"><div class="bar-label">Other</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-val">0.1 kg</div></div>
+      </div>
+
+      <!-- Neighbour fridge sharing -->
+      <div class="panel">
+        <h4>🧊 Neighbour Fridge Shares</h4>
+        <div class="food-item">
+          <span>Organic Apples <span class="badge badge-green">Exp: 3d</span></span>
+          <button class="request-btn" onclick="requestItem(this, 'Apples')">Request</button>
+        </div>
+        <div class="food-item">
+          <span>Sourdough Bread <span class="badge badge-yellow">Exp: 1d</span></span>
+          <button class="request-btn" onclick="requestItem(this, 'Bread')">Request</button>
+        </div>
+        <div class="food-item">
+          <span>Greek Yoghurt <span class="badge badge-green">Exp: 5d</span></span>
+          <button class="request-btn" onclick="requestItem(this, 'Yoghurt')">Request</button>
+        </div>
+        <div class="food-item">
+          <span>Spinach <span class="badge badge-red">Exp: Today</span></span>
+          <button class="request-btn" onclick="requestItem(this, 'Spinach')">Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CEO VIEW -->
+  <div id="dash-ceo" class="dashboard">
+    <div class="dash-grid">
+      <div class="stat-card">
+        <div class="stat-label">Company Eco Score</div>
+        <div class="stat-value green">A+</div>
+        <div class="stat-sub">VennTech Industries · Top rated</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Emissions</div>
+        <div class="stat-value">42 t</div>
+        <div class="stat-sub">CO₂ this quarter · -8% vs last</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Renewable Energy</div>
+        <div class="stat-value green">78%</div>
+        <div class="stat-sub">of total consumption · +5% this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Waste Recycled</div>
+        <div class="stat-value green">94%</div>
+        <div class="stat-sub">company-wide · City benchmark: 70%</div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:1rem">
+      <h4>🏭 Company Sustainability Breakdown</h4>
+      <div class="bar-row"><div class="bar-label">Energy</div><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div><div class="bar-val">78%</div></div>
+      <div class="bar-row"><div class="bar-label">Transport</div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><div class="bar-val">62%</div></div>
+      <div class="bar-row"><div class="bar-label">Packaging</div><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><div class="bar-val">88%</div></div>
+      <div class="bar-row"><div class="bar-label">Water</div><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><div class="bar-val">71%</div></div>
+    </div>
+  </div>
+
+  <!-- MAYOR VIEW -->
+  <div id="dash-mayor" class="dashboard">
+    <div style="background: rgba(239,83,80,0.08); border:1px solid rgba(239,83,80,0.3); border-radius:10px; padding:0.8rem 1.2rem; margin-bottom:1.2rem; font-size:0.82rem; color:#ef9a9a; text-align:center;">
+      🔒 CLASSIFIED — Mayor Access Only · All data visible to Mayor Elara Dusk
+    </div>
+    <div class="dash-grid">
+      <div class="stat-card">
+        <div class="stat-label">City Population</div>
+        <div class="stat-value">12,480</div>
+        <div class="stat-sub">citizens registered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">City Eco Score</div>
+        <div class="stat-value green">91/100</div>
+        <div class="stat-sub">Ranked #1 in the region</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Waste Today</div>
+        <div class="stat-value">8.4 t</div>
+        <div class="stat-sub">-12% vs this day last week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Incidents</div>
+        <div class="stat-value red">2</div>
+        <div class="stat-sub">SOS alerts · Drones: all clear</div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:1rem">
+      <h4>🌆 City-Wide Resource Usage</h4>
+      <div class="bar-row"><div class="bar-label">Energy</div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><div class="bar-val">82%</div></div>
+      <div class="bar-row"><div class="bar-label">Water</div><div class="bar-track"><div class="bar-fill" style="width:67%"></div></div><div class="bar-val">67%</div></div>
+      <div class="bar-row"><div class="bar-label">Food Share</div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><div class="bar-val">75%</div></div>
+      <div class="bar-row"><div class="bar-label">Recycling</div><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div><div class="bar-val">91%</div></div>
+    </div>
+  </div>
+
+  <!-- DRONE TECH VIEW -->
+  <div id="dash-drone" class="dashboard">
+    <div class="dash-grid">
+      <div class="stat-card">
+        <div class="stat-label">Drones Active</div>
+        <div class="stat-value green">47</div>
+        <div class="stat-sub">of 50 fleet · 3 in maintenance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Deliveries Today</div>
+        <div class="stat-value">312</div>
+        <div class="stat-sub">completed · avg 4.2 min</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Needs Attention</div>
+        <div class="stat-value red">2</div>
+        <div class="stat-sub">Drone #14, Drone #31 — low battery</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Eco Delivery %</div>
+        <div class="stat-value green">100%</div>
+        <div class="stat-sub">all electric · zero emissions</div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:1rem">
+      <h4>🚁 Drone Status Feed</h4>
+      <div class="food-item"><span>Drone #14</span><span class="badge badge-red">Low Battery</span></div>
+      <div class="food-item"><span>Drone #31</span><span class="badge badge-red">Route Error</span></div>
+      <div class="food-item"><span>Drone #07</span><span class="badge badge-yellow">In Maintenance</span></div>
+      <div class="food-item"><span>Drone #22</span><span class="badge badge-green">Active</span></div>
+      <div class="food-item"><span>Drone #38</span><span class="badge badge-green">Active</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WEATHER ═══ -->
+<section id="weather">
+  <div class="section-title">
+    <h2>Future Weather — LushLife</h2>
+    <p>AI-powered forecasts for the week ahead</p>
+  </div>
+  <div class="weather-card">
+    <div class="weather-icon">🌤️</div>
+    <div class="weather-temp">24°C</div>
+    <div class="weather-desc">Partly Cloudy · Light Breeze</div>
+    <div class="weather-row">
+      <div>💧 Humidity: 58%</div>
+      <div>💨 Wind: 14 km/h</div>
+      <div>🌱 AQI: Excellent</div>
+    </div>
+  </div>
+  <div class="cards" style="max-width:700px; margin:1.5rem auto 0;">
+    <div class="card" style="text-align:center">
+      <div class="card-icon">🌧️</div>
+      <h3>Mon</h3>
+      <p>18°C · Rain showers</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-icon">☀️</div>
+      <h3>Tue</h3>
+      <p>26°C · Sunny</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-icon">🌥️</div>
+      <h3>Wed</h3>
+      <p>22°C · Overcast</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-icon">⛅</div>
+      <h3>Thu</h3>
+      <p>25°C · Partly cloudy</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EMERGENCY ═══ -->
+<section id="emergency">
+  <div class="emergency-center">
+    <div class="section-title">
+      <h2 style="color: var(--danger)">Emergency Services</h2>
+      <p>Press the button or dial the LushLife emergency number if you are in danger</p>
+    </div>
+    <div class="sos-button" onclick="triggerSOS()">
+      SOS
+      <span>Press if in danger</span>
+    </div>
+    <div class="emergency-number">119</div>
+    <div class="emergency-note">LushLife Emergency Line · Available 24/7 · Dispatch in under 90 seconds</div>
+    <p style="margin-top:1.5rem; font-size:0.8rem; color:#555">
+      This button sends your location and citizen ID to emergency services immediately.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p><strong>LushLife</strong> · Future Viridis City Platform · &copy; 2026</p>
+  <p style="margin-top:0.4rem">Built for a greener tomorrow 🌿</p>
+</footer>
+
+<script>
+  // Role switching
+  function switchRole(role) {
+    document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('dash-' + role).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Waste filter
+  function setFilter(btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Request fridge item
+  function requestItem(btn, item) {
+    btn.textContent = 'Requested ✓';
+    btn.style.color = 'var(--green)';
+    btn.style.borderColor = 'var(--green)';
+    btn.disabled = true;
+  }
+
+  // SOS
+  function triggerSOS() {
+    alert('🚨 SOS ALERT SENT\n\nEmergency services have been notified.\nStay calm — help is on the way.\n\nEmergency line: 119');
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
